@@ -430,4 +430,49 @@
     }
     ctx.restore();
   }
+  function drawOverlay(title,subtitle,buttonText) {
+    ctx.fillStyle="#102329d9";ctx.fillRect(0,0,W,H);
+    roundedRect(205,145,550,315,22,"#f1e4c9","#b58a56");
+    text("📚",480,210,42,"#31524e","center","700");
+    text(title,480,264,31,"#254541","center","900");
+    text(subtitle,480,304,14,"#53645a","center","600");
+    roundedRect(365,346,230,54,12,"#d99f55","#a97539");
+    text(buttonText,480,380,18,"#253c39","center","900");
+    text("WASD / ARROWS: MOVE     E / SPACE: INTERACT",480,428,11,"#6d7666","center","700");
+  }
+
+  // --- Game lifecycle and modular update functions ---
+  function startGame() {
+    state.screen="playing";state.level=1;state.score=0;state.completed=0;state.levelCompleted=0;state.pending=0;state.time=180;
+    state.elapsed=0;state.message="Visitor Waiting! Find the requested book and deliver it.";
+    state.messageTime=3;state.currentVisitor=null;state.visitorQueue=[];state.nextVisitorAt=.8;
+    state.flash=0;state.scorePulse=0;state.animation=null;
+    player.x=480;player.y=540;player.carrying=null;player.bob=0;
+    visitorId=1;resetBooks();
+  }
+  function endLevelComplete() {
+    state.screen="levelcomplete";
+    state.message="Level 1 complete!";
+  }
+  function startNextLevel() {
+    state.level=2;
+    state.screen="playing";
+    state.levelCompleted=0;
+    state.pending=0;
+    state.time=150;
+    state.elapsed=0;
+    state.message="Level 2: faster shifts - serve five more visitors!";
+    state.messageTime=3.5;
+    state.currentVisitor=null;
+    state.nextVisitorAt=.6;
+    state.flash=0;
+    state.scorePulse=0;
+    state.animation=null;
+    player.x=480;
+    player.y=540;
+    player.carrying=null;
+    player.bob=0;
+    visitorId=1;
+    resetBooks();
+  }
   
