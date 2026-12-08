@@ -153,4 +153,22 @@
     }
     text(s.label,s.x+s.w/2,s.y+80,10,"#fff1d2","center","800");
   }
+  function drawCounter() {
+    roundedRect(counter.x+4,counter.y+8,counter.w,counter.h,8,"#76503a");
+    roundedRect(counter.x,counter.y,counter.w,counter.h,8,"#a96d45","#68452f");
+    ctx.fillStyle="#d9a16a";ctx.fillRect(counter.x+8,counter.y+8,counter.w-16,13);
+    ctx.fillStyle="#75482f";ctx.fillRect(counter.x+10,counter.y+27,counter.w-20,34);
+    text("RECEPTION",480,474,13,"#ffe6bc","center","900");
+    ctx.fillStyle="#e8c36f";ctx.beginPath();ctx.arc(555,448,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#9a713b";ctx.fillRect(550,454,10,3);
+  }
+  function drawTable(t,i) {
+    roundedRect(t.x+3,t.y+9,t.w,t.h,9,"#8a6042");
+    roundedRect(t.x,t.y,t.w,t.h,9,"#bd8a5b","#795337");
+    ctx.fillStyle="#e3c69a";ctx.fillRect(t.x+12,t.y+12,t.w-24,7);
+    ctx.fillStyle=i===0?"#5c8b77":"#d36c56";
+    ctx.fillRect(t.x+28,t.y+23,27,7);ctx.fillRect(t.x+31,t.y+16,27,7);
+    ctx.fillStyle="#477b55";ctx.beginPath();ctx.arc(t.x+t.w-28,t.y+28,9,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#9a6545";ctx.fillRect(t.x+t.w-33,t.y+35,10,8);
+  }
   
