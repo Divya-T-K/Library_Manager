@@ -489,4 +489,38 @@
       if(state.nextVisitorAt<=0)spawnVisitor();
     }
   }
+  function updateScoringAndEffects(dt) {
+    if(state.messageTime>0)state.messageTime-=dt;
+    if(state.flash>0)state.flash=Math.max(0,state.flash-dt);
+    if(state.scorePulse>0)state.scorePulse=Math.max(0,state.scorePulse-dt);
+    if(state.animation){state.animation.t+=dt;if(state.animation.t>=state.animation.duration)state.animation=null;}
+  }
+  function update(dt) {
+    if(state.screen!=="playing")return;
+    state.time-=dt;state.elapsed+=dt;
+    if(state.time<=0){state.time=0;endGame(false);return;}
+    let dx=0,dy=0;
+    if(keys.has("arrowleft")||keys.has("a"))dx--;
+    if(keys.has("arrowright")||keys.has("d"))dx++;
+    if(keys.has("arrowup")||keys.has("w"))dy--;
+    if(keys.has("arrowdown")||keys.has("s"))dy++;
+    movePlayer(dx,dy,dt);
+    updateBookSystem(dt);updateVisitorSystem(dt);updateScoringAndEffects(dt);
+  }
+  function draw() {
+    drawFloor();shelves.forEach(drawShelf);tables.forEach(drawTable);
+    drawCounter();drawZones();
+    books.forEach(drawBook);
+    drawActiveVisitor();
+    drawPlayer();
+    if(state.screen!=="start")drawHUD();
+    drawBookIndicators();drawAnimation();drawMessage();
+    if(state.flash>0){
+      ctx.save();ctx.globalAlpha=state.flash*.22;ctx.fillStyle=state.flashColor;ctx.fillRect(22,22,W-44,H-44);ctx.restore();
+    }
+    if(state.screen==="start")drawOverlay("LIBRARY MANAGER","Organize books and help every visitor find the right category.","START GAME");
+    if(state.screen==="levelcomplete")drawOverlay("LEVEL 1 COMPLETE!","Five visitors served. Score: "+state.score,"START LEVEL 2");
+    if(state.screen==="win")drawOverlay("ALL LEVELS COMPLETE!","You served all ten visitors. Final score: "+state.score,"PLAY AGAIN");
+    if(state.screen==="gameover")drawOverlay("TIME'S UP!","You completed "+state.completed+" visitor request(s). Final score: "+state.score,"TRY AGAIN");
+  }
   
