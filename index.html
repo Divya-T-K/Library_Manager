@@ -292,4 +292,25 @@
     return state.currentVisitor && distance(player,{x:state.currentVisitor.x,y:state.currentVisitor.y+25})<88;
   }
 
-  
+  // --- Interaction system: E, Space and mouse share this single action path ---
+  function interact() {
+    if(state.screen!=="playing")return;
+    if(player.carrying && nearVisitor()){
+      completeVisitorRequest();return;
+    }
+    const bookTarget=nearestFloorBook();
+    const shelfTarget=nearestShelf();
+
+    if(player.carrying && shelfTarget){
+      const book=player.carrying,shelf=shelfTarget.shelf;
+      if(book.category===shelf.category){
+        book.status="shelved";book.shelfIndex=shelfTarget.index;
+        player.carrying=null;addScore(10);
+        showFeedback("Correct Shelf! +10 points","#8ed0a5");
+        state.animation={kind:"place",x:shelf.x+shelf.w/2,y:shelf.y+shelf.h+18,t:0,duration:.38};
+      }else{
+        showFeedback("Wrong Shelf! This is "+shelf.category+".","#f07868");
+      }
+      return;
+    }
+    
