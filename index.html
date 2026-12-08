@@ -258,4 +258,38 @@
   }
   function addScore(points) { state.score+=points;state.scorePulse=.4; }
 
+  // --- Collision and movement ---
+  function collides(x,y) {
+    const box={x:x-player.r,y:y-player.r,w:player.r*2,h:player.r*2};
+    return obstacles.some(o=>box.x<o.x+o.w&&box.x+box.w>o.x&&box.y<o.y+o.h&&box.y+box.h>o.y);
+  }
+  function movePlayer(dx,dy,dt) {
+    const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+    const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;
+    if(!collides(nx,player.y))player.x=nx;
+    if(!collides(player.x,ny))player.y=ny;
+    if(Math.abs(dx)>.01)player.facing=Math.sign(dx);
+    if(Math.abs(dx)+Math.abs(dy)>.01)player.bob+=dt*11;
+  }
+  function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  function nearestFloorBook() {
+    let found=null,best=58;
+    for(const b of books)if(b.status==="floor"){
+      const d=distance(player,b);if(d<best){best=d;found=b;}
+    }
+    return found?{book:found,dist:best}:null;
+  }
+  function nearestShelf() {
+    let found=null,best=78;
+    shelves.forEach((s,i)=>{
+      const target={x:s.x+s.w/2,y:s.y+s.h+25};
+      const d=distance(player,target);
+      if(d<best){best=d;found={shelf:s,index:i,dist:d};}
+    });
+    return found;
+  }
+  function nearVisitor() {
+    return state.currentVisitor && distance(player,{x:state.currentVisitor.x,y:state.currentVisitor.y+25})<88;
+  }
+
   
