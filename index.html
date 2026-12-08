@@ -115,3 +115,42 @@
     const n=Math.max(0,Math.ceil(t));
     return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
   }
+
+  // --- Original Phase 1 library environment ---
+  function drawFloor() {
+    ctx.fillStyle=state.level===2?"#cbd1ba":"#d9c8a6";ctx.fillRect(0,0,W,H);
+    for(let y=22;y<H-22;y+=42){
+      ctx.fillStyle=(y/42)%2?"#d4c19d":"#ddcba9";ctx.fillRect(22,y,W-44,40);
+      ctx.strokeStyle="#c5b38f";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(22,y+40);ctx.lineTo(W-22,y+40);ctx.stroke();
+      for(let x=80+(Math.floor(y/42)%2)*75;x<W-22;x+=220){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+40);ctx.stroke();}
+    }
+    ctx.fillStyle="#304c50";ctx.fillRect(22,22,W-44,12);
+    ctx.fillStyle="#223a40";ctx.fillRect(22,34,W-44,5);
+    roundedRect(395,30,170,42,7,"#a9d2d2","#53777a");
+    for(let x=451;x<565;x+=57){ctx.strokeStyle="#53777a";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,32);ctx.lineTo(x,70);ctx.stroke();}
+    text("QUIET ZONE  •  PLEASE RESPECT THE BOOKS",480,58,10,"#254348","center","800");
+  }
+  function drawShelf(s,i) {
+    roundedRect(s.x+4,s.y+7,s.w,s.h,7,"#8a5938");
+    roundedRect(s.x,s.y,s.w,s.h,6,"#75482f","#4d3025");
+    ctx.fillStyle="#b77c4c";ctx.fillRect(s.x+7,s.y+8,s.w-14,8);
+    const colors=["#c95f4d","#e1b75c","#527d9a","#71966e","#956b9e","#d17c47","#4d7776"];
+    let bx=s.x+12;
+    for(let j=0;j<9;j++){
+      const bw=13+(j%3)*2,bh=40+(j%4)*5;
+      ctx.fillStyle=colors[(i+j)%colors.length];ctx.fillRect(bx,s.y+17+(52-bh),bw,bh);
+      ctx.fillStyle="#ffffff55";ctx.fillRect(bx+3,s.y+20+(52-bh),2,bh-7);
+      ctx.fillStyle="#e8d6ad";ctx.fillRect(bx+2,s.y+bh+12,bw-4,2);bx+=18;
+    }
+    ctx.fillStyle="#d8b17a";ctx.fillRect(s.x+7,s.y+65,s.w-14,7);
+    const placed=books.filter(b=>b.status==="shelved"&&b.shelfIndex===i);
+    if(placed.length){
+      placed.slice(0,4).forEach((b,n)=>{
+        ctx.fillStyle=b.color;ctx.fillRect(s.x+s.w-20-n*8,s.y+48,6,16);
+        ctx.fillStyle="#fff0cc";ctx.fillRect(s.x+s.w-19-n*8,s.y+51,1,10);
+      });
+      text(String(placed.length),s.x+s.w-12,s.y+62,8,"#fff0cc","center","900");
+    }
+    text(s.label,s.x+s.w/2,s.y+80,10,"#fff1d2","center","800");
+  }
+  
