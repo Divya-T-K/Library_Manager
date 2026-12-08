@@ -412,4 +412,22 @@
       text("NEXT VISITOR ARRIVING...",770,56,11,"#e6e9d7","center","800");
     }
   }
+  function drawMessage() {
+    if(state.messageTime<=0||!state.message)return;
+    roundedRect(170,548,620,34,9,"#203b3eeF","#66847b");
+    text(state.message,480,570,13,"#fff0d2","center","700");
+  }
+  function drawAnimation() {
+    const a=state.animation;if(!a)return;
+    const p=Math.min(1,a.t/a.duration),alpha=1-p;
+    ctx.save();ctx.globalAlpha=alpha;
+    if(a.kind==="pickup"){
+      ctx.strokeStyle="#f1d27c";ctx.lineWidth=3;ctx.beginPath();ctx.arc(a.x,a.y,12+p*26,0,Math.PI*2);ctx.stroke();
+    }else if(a.kind==="place"){
+      ctx.strokeStyle="#8ed0a5";ctx.lineWidth=3;ctx.beginPath();ctx.arc(a.x,a.y,14+p*25,0,Math.PI*2);ctx.stroke();
+    }else{
+      ctx.fillStyle="#f1d27c";ctx.font="900 22px system-ui";ctx.textAlign="center";ctx.fillText("+20",a.x,a.y-25-p*22);
+    }
+    ctx.restore();
+  }
   
