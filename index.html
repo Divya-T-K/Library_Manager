@@ -523,4 +523,29 @@
     if(state.screen==="win")drawOverlay("ALL LEVELS COMPLETE!","You served all ten visitors. Final score: "+state.score,"PLAY AGAIN");
     if(state.screen==="gameover")drawOverlay("TIME'S UP!","You completed "+state.completed+" visitor request(s). Final score: "+state.score,"TRY AGAIN");
   }
-  
+  function frame(timestamp) {
+    const dt=state.lastTime?Math.min((timestamp-state.lastTime)/1000,.05):0;
+    state.lastTime=timestamp;update(dt);draw();requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("keydown",e=>{
+    const k=e.key.toLowerCase();
+    if(["arrowup","arrowdown","arrowleft","arrowright"," ","e"].includes(k))e.preventDefault();
+    keys.add(k);
+    if((k==="e"||k===" ")&&!e.repeat)interact();
+    if(k==="enter"&&state.screen!=="playing"){
+      if(state.screen==="levelcomplete")startNextLevel();
+      else startGame();
+    }
+  });
+  window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+  window.addEventListener("blur",()=>keys.clear());
+  canvas.addEventListener("click",handleMouseInteraction);
+  document.getElementById("restartBtn").addEventListener("click",startGame);
+
+  resetBooks();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
