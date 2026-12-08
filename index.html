@@ -475,4 +475,18 @@
     visitorId=1;
     resetBooks();
   }
+  function endGame(won) {
+    state.screen=won?"win":"gameover";
+    state.message=won?"All visitor requests completed!":"Time is up! The library needs you.";
+  }
+  function updateBookSystem(dt) {
+    // Floor books remain available until picked up; carried books follow the manager.
+    if(player.carrying){player.carrying.x=player.x+18;player.carrying.y=player.y-25;}
+  }
+  function updateVisitorSystem(dt) {
+    if(!state.currentVisitor){
+      state.nextVisitorAt-=dt;
+      if(state.nextVisitorAt<=0)spawnVisitor();
+    }
+  }
   
