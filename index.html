@@ -372,4 +372,44 @@
     const v=state.currentVisitor;if(!v)return;
     const bob=Math.sin(state.elapsed*3+v.phase)*2;
     drawVisitorFigure(v.x,v.y+bob,v.color,1.15);
-    
+    // Request bubble
+    roundedRect(v.x-94,v.y-83,188,43,9,"#fff2d5","#9b7650");
+    ctx.beginPath();ctx.moveTo(v.x-7,v.y-40);ctx.lineTo(v.x+5,v.y-40);ctx.lineTo(v.x,v.y-31);ctx.closePath();ctx.fillStyle="#fff2d5";ctx.fill();
+    text("PLEASE FIND:",v.x,v.y-66,9,"#75624c","center","800");
+    text(v.category.toUpperCase(),v.x,v.y-49,13,CATEGORY_COLORS[v.category],"center","900");
+    text("VISITOR",v.x,v.y+25,9,"#394b43","center","900");
+  }
+  function drawBookIndicators() {
+    const book=nearestFloorBook(),shelf=nearestShelf();
+    if(book){
+      ctx.strokeStyle="#fff1a6";ctx.lineWidth=2;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.arc(book.book.x,book.book.y,20,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      drawPrompt(book.book.x,book.book.y-28,"E  PICK UP");
+    }else if(player.carrying&&shelf){
+      drawPrompt(shelf.shelf.x+shelf.shelf.w/2,shelf.shelf.y+shelf.shelf.h+4,"E  PLACE");
+    }
+    if(player.carrying&&nearVisitor())drawPrompt(state.currentVisitor.x,state.currentVisitor.y+50,"E  DELIVER");
+  }
+  function drawPrompt(x,y,label) {
+    const w=Math.max(76,label.length*6.5+16);
+    roundedRect(x-w/2,y-14,w,22,7,"#203a3beF","#e8c477");
+    text(label,x,y+1,10,"#fff1cb","center","900");
+  }
+  function drawHUD() {
+    roundedRect(25,25,910,54,10,"#172d32eF","#5d7774");
+    text("LEVEL",43,43,9,"#a9c7bd");text(String(state.level)+"/2",43,68,18,"#e8b86c","left","900");
+    text("SCORE",112,43,9,"#a9c7bd");text(String(state.score),112,68,18,state.scorePulse>0?"#ffe18c":"#f5d58e","left","900");
+    text("TIME",215,43,9,"#a9c7bd");text(formatTime(state.time),215,68,18,state.time<25?"#ff9b83":"#f7f0df","left","900");
+    text("COMPLETED",310,43,9,"#a9c7bd");text(state.levelCompleted+"/5",310,68,18,"#f7f0df","left","900");
+    text("PENDING",420,43,9,"#a9c7bd");text(String(state.pending),420,68,18,"#f7f0df","left","900");
+    text("CARRYING",535,43,9,"#a9c7bd");
+    text(player.carrying?player.carrying.category:"Nothing",535,67,13,player.carrying?player.carrying.color:"#d5ded5","left","900");
+    if(state.currentVisitor){
+      roundedRect(625,34,290,34,7,"#e8b86c");
+      text("VISITOR NEEDS: "+state.currentVisitor.category.toUpperCase(),770,56,12,"#263b3b","center","900");
+    }else{
+      roundedRect(625,34,290,34,7,"#35534d");
+      text("NEXT VISITOR ARRIVING...",770,56,11,"#e6e9d7","center","800");
+    }
+  }
+  
