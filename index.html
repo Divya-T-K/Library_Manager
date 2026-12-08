@@ -79,3 +79,39 @@
     {x:0,y:0,w:22,h:H},{x:W-22,y:0,w:22,h:H}
   ];
   const obstacles = [...walls,...shelves.map(s=>({x:s.x,y:s.y,w:s.w,h:s.h})),counter,...tables];
+
+  const bookTemplates = [
+    {title:"The Lost Planet",category:"Fiction"},
+    {title:"Atlas of Space",category:"Science"},
+    {title:"Ancient Worlds",category:"History"},
+    {title:"Digital Frontiers",category:"Technology"},
+    {title:"Poems for Tomorrow",category:"Literature"},
+    {title:"The Clockwork City",category:"Fiction"},
+    {title:"Inside the Atom",category:"Science"},
+    {title:"The Old Kingdom",category:"History"}
+  ];
+  let books = [];
+  let nextBookId = 1;
+  let visitorId = 1;
+
+  function resize() {
+    const ratio=W/H, availableW=Math.min(window.innerWidth-36,1000), availableH=window.innerHeight-125;
+    let cssW=availableW,cssH=cssW/ratio;
+    if(cssH>availableH && availableH>200){cssH=availableH;cssW=cssH*ratio;}
+    canvas.style.width=cssW+"px";canvas.style.height=cssH+"px";
+  }
+  window.addEventListener("resize",resize);resize();
+
+  function roundedRect(x,y,w,h,r,fill,stroke) {
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+  }
+  function text(str,x,y,size=14,color="#f7f0df",align="left",weight="600") {
+    ctx.fillStyle=color;ctx.font=`${weight} ${size}px system-ui,sans-serif`;
+    ctx.textAlign=align;ctx.fillText(str,x,y);
+  }
+  function formatTime(t) {
+    const n=Math.max(0,Math.ceil(t));
+    return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+  }
