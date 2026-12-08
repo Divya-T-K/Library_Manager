@@ -228,4 +228,34 @@
     return {id:visitorId++,category,x:635,y:468,arrive:0,phase:Math.random()*6.28,
       color:["#c36d58","#547e9c","#7b8e61","#956b9e"][visitorId%4]};
   }
+  function spawnVisitor() {
+    if(state.currentVisitor || state.screen!=="playing")return;
+    state.currentVisitor=createVisitor();
+    state.pending=1;
+    state.message="Visitor Waiting! A visitor needs a "+state.currentVisitor.category+" book.";
+    state.messageTime=3.2;
+  }
+  function completeVisitorRequest() {
+    if(!state.currentVisitor || !player.carrying)return;
+    if(player.carrying.category!==state.currentVisitor.category){
+      showFeedback("Wrong book for this visitor!", "#e76e5f");return;
+    }
+    const delivered=player.carrying;
+    player.carrying=null;
+    state.score+=(state.level===2?25:20);state.completed++;state.pending=0;state.scorePulse=.45;
+    state.message=state.level===2?"Request Completed! +25 points":"Request Completed! +20 points";
+    state.messageTime=2.8;
+    state.currentVisitor=null;state.nextVisitorAt=state.level===2?1.7:2.4;
+    state.animation={kind:"deliver",x:635,y:465,t:0,duration:.42};
+    state.levelCompleted++;
+    if(state.levelCompleted>=5){
+      if(state.level===1)endLevelComplete();
+      else endGame(true);
+    }
+  }
+  function showFeedback(message,color="#f1d27c") {
+    state.message=message;state.messageTime=2.1;state.flash=.35;state.flashColor=color;
+  }
+  function addScore(points) { state.score+=points;state.scorePulse=.4; }
+
   
