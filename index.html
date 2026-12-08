@@ -171,4 +171,32 @@
     ctx.fillStyle="#477b55";ctx.beginPath();ctx.arc(t.x+t.w-28,t.y+28,9,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#9a6545";ctx.fillRect(t.x+t.w-33,t.y+35,10,8);
   }
-  
+  function drawVisitorFigure(x,y,color="#547e9c",scale=1) {
+    ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,11*scale,14*scale,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#e8b58d";ctx.beginPath();ctx.arc(x,y-18*scale,8*scale,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#4a352c";ctx.beginPath();ctx.arc(x,y-21*scale,8*scale,Math.PI,Math.PI*2);ctx.fill();
+  }
+  function drawZones() {
+    roundedRect(returnArea.x,returnArea.y,returnArea.w,returnArea.h,9,"#547d78","#355650");
+    text("↩",returnArea.x+returnArea.w/2,returnArea.y+31,24,"#f7f0df","center","800");
+    text("BOOK RETURNS",returnArea.x+returnArea.w/2,returnArea.y+48,10,"#f7f0df","center","800");
+    roundedRect(waitingArea.x,waitingArea.y,waitingArea.w,waitingArea.h,10,"#b9a27d","#826f55");
+    text("VISITOR WAITING",waitingArea.x+waitingArea.w/2,waitingArea.y+18,10,"#493c30","center","900");
+    for(let i=0;i<3;i++)drawVisitorFigure(waitingArea.x+42+i*48,waitingArea.y+52,["#c36d58","#547e9c","#7b8e61"][i]);
+    roundedRect(34,315,58,78,5,"#f0dfb9","#826d4d");
+    text("READ",63,343,12,"#41645d","center","900");text("MORE",63,359,12,"#41645d","center","900");
+    text("★",63,382,15,"#d39d4d","center","900");
+  }
+
+  // --- Book objects, book states and visitor requests ---
+  function createBook(template,x,y) {
+    return {id:nextBookId++,title:template.title,category:template.category,x,y,
+      color:CATEGORY_COLORS[template.category],status:"floor",shelfIndex:null,bob:Math.random()*6.28};
+  }
+  function resetBooks() {
+    nextBookId=1;
+    const levelOnePositions=[
+      [150,340],[350,340],[610,340],[675,340],
+      [330,340],[820,340],[610,340],[150,340]
+    ];
+    
