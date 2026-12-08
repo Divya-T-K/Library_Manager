@@ -26,3 +26,31 @@
   @media(max-width:560px) { body{padding:8px}.hint{display:none}.bottomline{font-size:10px} }
 </style>
 </head>
+<body>
+<main class="game-shell">
+  <div class="topline">
+    <div class="brand">📚 <span>LIBRARY</span> MANAGER</div>
+    <div class="hint">MOVE: WASD / ARROWS &nbsp; • &nbsp; INTERACT: E / SPACE / CLICK</div>
+  </div>
+  <div class="canvas-wrap"><canvas id="game" width="960" height="600" aria-label="Library Manager game"></canvas></div>
+  <div class="bottomline">
+    <span>Two levels: organize the shelves and fulfil 5 visitor requests in each level.</span>
+    <button class="restart" id="restartBtn" type="button">↻ Restart</button>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  // Phase 2 extends the Phase 1 room, controls, collision, HUD and game-state loop.
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  const W = 960, H = 600;
+  const keys = new Set();
+
+  const CATEGORIES = ["Fiction", "Science", "History", "Technology", "Literature"];
+  const CATEGORY_COLORS = {
+    Fiction:"#d96c59", Science:"#639bd0", History:"#d3a452",
+    Technology:"#5e9b8a", Literature:"#a47bc2"
+  };
+  
