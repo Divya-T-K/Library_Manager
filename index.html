@@ -313,4 +313,41 @@
       }
       return;
     }
-    
+    if(!player.carrying && bookTarget){
+      player.carrying=bookTarget.book;
+      player.carrying.status="carried";
+      showFeedback("Book Collected! "+player.carrying.title,"#f1d27c");
+      state.animation={kind:"pickup",x:player.x,y:player.y-20,t:0,duration:.3};
+      return;
+    }
+    if(player.carrying && nearVisitor()){
+      completeVisitorRequest();return;
+    }
+    if(player.carrying){
+      showFeedback("Take the book to its matching shelf or the waiting visitor.");
+    }else{
+      showFeedback("Move close to a book or shelf and press E.");
+    }
+  }
+  function handleMouseInteraction(event) {
+    const rect=canvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*W/rect.width;
+    const y=(event.clientY-rect.top)*H/rect.height;
+    if(state.screen!=="playing"){
+      if(x>330&&x<630&&y>330&&y<420){
+        if(state.screen==="levelcomplete")startNextLevel();
+        else startGame();
+      }
+      return;
+    }
+    // Mouse selects the nearest visible book, shelf, or visitor and uses the same interaction rules.
+    const candidates=[];
+    books.filter(b=>b.status==="floor").forEach(b=>candidates.push({x:b.x,y:b.y,kind:"book"}));
+    shelves.forEach(s=>candidates.push({x:s.x+s.w/2,y:s.y+s.h+20,kind:"shelf"}));
+    if(state.currentVisitor)candidates.push({x:state.currentVisitor.x,y:state.currentVisitor.y+25,kind:"visitor"});
+    const target=candidates.reduce((a,b)=>Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:candidates[0],candidates[0]);
+    if(target&&Math.hypot(target.x-x,target.y-y)<85){
+      if(Math.hypot(player.x-target.x,player.y-target.y)<105)interact();
+      else showFeedback("Walk closer to the selected object, then press E.");
+    }else if(Math.hypot(player.x-x,player.y-y)<35)interact();
+  }
