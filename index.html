@@ -351,3 +351,25 @@
       else showFeedback("Walk closer to the selected object, then press E.");
     }else if(Math.hypot(player.x-x,player.y-y)<35)interact();
   }
+
+  // --- Player, visitors, indicators and interface ---
+  function drawPlayer() {
+    const bob=Math.sin(player.bob)*2;
+    ctx.fillStyle="#3a302555";ctx.beginPath();ctx.ellipse(player.x,player.y+12,15,6,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#344b61";ctx.fillRect(player.x-9,player.y+4+bob,7,13);ctx.fillRect(player.x+2,player.y+4-bob,7,13);
+    roundedRect(player.x-13,player.y-15+bob,26,25,8,"#4f8b83","#315d59");
+    ctx.fillStyle="#d99f79";ctx.beginPath();ctx.arc(player.x,player.y-24+bob,11,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#49372e";ctx.beginPath();ctx.arc(player.x,player.y-28+bob,11,Math.PI,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#f1d27c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y-12+bob);ctx.lineTo(player.x,player.y+2+bob);ctx.stroke();
+    roundedRect(player.x-5,player.y-2+bob,10,8,2,"#f2d88a");
+    if(player.carrying){
+      roundedRect(player.x+10,player.y-39+bob,21,27,3,player.carrying.color,"#fff0cc");
+      ctx.fillStyle="#fff0cc";ctx.fillRect(player.x+14,player.y-34+bob,2,16);
+      text(player.carrying.category.toUpperCase(),player.x+20,player.y-44+bob,7,"#243c3a","center","900");
+    }
+  }
+  function drawActiveVisitor() {
+    const v=state.currentVisitor;if(!v)return;
+    const bob=Math.sin(state.elapsed*3+v.phase)*2;
+    drawVisitorFigure(v.x,v.y+bob,v.color,1.15);
+    
