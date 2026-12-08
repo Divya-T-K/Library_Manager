@@ -53,4 +53,29 @@
     Fiction:"#d96c59", Science:"#639bd0", History:"#d3a452",
     Technology:"#5e9b8a", Literature:"#a47bc2"
   };
-  
+  const state = {
+    screen:"start", level:1, levelCompleted:0, score:0, completed:0, pending:0, time:180,
+    lastTime:0, elapsed:0, message:"Welcome! Click Start Game to begin.",
+    messageTime:3, currentVisitor:null, visitorQueue:[], nextVisitorAt:0,
+    flash:0, flashColor:"#ffffff", scorePulse:0, animation:null
+  };
+  const player = {x:480,y:540,r:15,speed:205,facing:1,bob:0,carrying:null};
+  const shelves = [
+    {x:55,y:92,w:190,h:82,label:"FICTION",category:"Fiction"},
+    {x:275,y:92,w:190,h:82,label:"SCIENCE",category:"Science"},
+    {x:495,y:92,w:190,h:82,label:"HISTORY",category:"History"},
+    {x:715,y:92,w:190,h:82,label:"TECHNOLOGY",category:"Technology"},
+    {x:55,y:205,w:190,h:82,label:"LITERATURE",category:"Literature"},
+    {x:275,y:205,w:190,h:82,label:"FICTION",category:"Fiction"},
+    {x:495,y:205,w:190,h:82,label:"SCIENCE",category:"Science"},
+    {x:715,y:205,w:190,h:82,label:"LITERATURE",category:"Literature"}
+  ];
+  const counter = {x:365,y:430,w:230,h:72,label:"RECEPTION"};
+  const tables = [{x:105,y:370,w:130,h:62},{x:725,y:370,w:130,h:62}];
+  const returnArea = {x:48,y:485,w:125,h:70,label:"BOOK RETURNS"};
+  const waitingArea = {x:730,y:475,w:180,h:85,label:"VISITOR WAITING"};
+  const walls = [
+    {x:0,y:0,w:W,h:22},{x:0,y:H-22,w:W,h:22},
+    {x:0,y:0,w:22,h:H},{x:W-22,y:0,w:22,h:H}
+  ];
+  const obstacles = [...walls,...shelves.map(s=>({x:s.x,y:s.y,w:s.w,h:s.h})),counter,...tables];
